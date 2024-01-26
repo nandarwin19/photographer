@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=roobert");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "roobert";
+  src: url("/roobert-font/Anurati-Regular.otf") format("opentype"),
+    url("/roobert-font/RobertSans-Bold.ttf") format("truetype"),
+    url("/roobert-font/RobertSans-ExtraBold.ttf") format("truetype"),
+    url("/roobert-font/RobertSans-Black.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Roobert Regular";
+  src: url("/Roobert-Regular/Roobert-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Iskry";
+  src: url("/Iskry-Regular/Iskry-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Cameo";
+  src: url("/Cameo-Sans-Font/CameoSansDEMO.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "cartoon-blocks";
+  src: url("/from-cartoon-blocks/Cartoon-Blocks.ttf") format("truetype");
+}
+
+.cartoon-blocks {
+  font-family: "cartoon-blocks";
+}
+
+.Cameo {
+  font-family: "Cameo", "Iskry", "Franklin Gothic Medium", "Arial Narrow", Arial,
+    sans-serif;
+}
+
+.Iskry {
+  font-family: "Iskry";
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  list-style: none;
+}
+
+body {
+  font-family: "roobert", "Roobert Regular", "Iskry";
+  background-color: white;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .max-container {
+    @apply mx-auto max-w-[1400px] sm:py-5 py-3;
+  }
+}
+
+/* Scroll down  */
+.circularText {
+  position: relative;
+  top: 75%;
+  left: 4%;
+}
+
+.circle {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  animation: animate 10s linear infinite;
+}
+
+.circle-text {
+  width: 100%;
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+}
+
+@keyframes animate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-circle {
+  animation: bounce 1s linear infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* cursor  */
+
+.cursor {
+  position: absolute;
+  background-color: #eb0945;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  z-index: 1;
+  transition: 0.5s cubic-bezier(0.75, -1.27, 0.3, 2.33) transform,
+    0.2s cubic-bezier(0.75, -1.27, 0.3, 2.33) opacity;
+  user-select: none;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+.cursor::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 100%;
+  opacity: 0;
+}
+
+.cursor.active {
+  opacity: 1;
+  transform: scale(12);
+}
+
+.cursor.active {
+  background-color: #ffffff1e;
+  /* border: 0.1px solid #f0f0f0bc; */
+}
+
+.cursor.active::before {
+  opacity: 1;
+}
+
+.cursor-follower {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  z-index: 1;
+  transition: 0.6s cubic-bezier(0.75, -1.27, 0.3, 2.33) transform,
+    0.4s cubic-bezier(0.75, -1.27, 0.3, 2.33) opacity;
+  user-select: none;
+  pointer-events: none;
+  transform: translate(4px, 4px);
+}
+
+.cursor-follower.active {
+  opacity: 0.3;
+  transform: scale(0);
+}
+
+.portfolio-thumb {
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.portfolio-thumb img {
+  max-width: 360px;
+  opacity: 0.4;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+  transform-origin: 90% center;
+}
+
+.portfolio-item:hover .portfolio-thumb {
+  transform: translateX(-1.75rem);
+}
+
+.portfolio-item:hover .portfolio-thumb img {
+  opacity: 0.8;
+  transform: scale(1.2);
+}
+
+.cursor-text {
+  font-size: 11px !important;
+  pointer-events: none;
+  transform: scale(0.3) !important;
+  color: #f0f0f0;
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  transform: translateX(-50%, -50%);
+  margin-left: 2.5px;
+  margin-top: 2.5px;
+}
